@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ironpeak Elite - Gym</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configurações do Tailwind para garantir a paleta exata -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neutral: {
+                            800: '#262626',
+                            900: '#171717',
+                            950: '#0a0a0a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts (Inter para garantir o visual) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Animações simples */
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-neutral-950 text-gray-100 min-h-screen">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-black italic tracking-tighter text-white">
+                IRONPEAK <span class="text-red-600">ELITE</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 text-sm font-bold uppercase tracking-wider items-center">
+                <a href="#sobre" class="hover:text-red-500 transition-colors">Sobre</a>
+                <a href="#modalidades" class="hover:text-red-500 transition-colors">Modalidades</a>
+                <a href="#estrutura" class="hover:text-red-500 transition-colors">Estrutura</a>
+                <a href="#planos" class="hover:text-red-500 transition-colors">Planos</a>
+                <a href="#contato" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-sm skew-x-[-10deg] transition-all transform hover:scale-105">
+                    <span class="skew-x-[10deg] inline-block">Matricule-se</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-white">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-neutral-900 absolute top-full left-0 w-full py-8 px-6 flex flex-col space-y-4 shadow-xl border-t border-neutral-800 transition-all">
+            <a href="#sobre" class="text-lg font-bold mobile-link">Sobre</a>
+            <a href="#modalidades" class="text-lg font-bold mobile-link">Modalidades</a>
+            <a href="#estrutura" class="text-lg font-bold mobile-link">Estrutura</a>
+            <a href="#planos" class="text-lg font-bold mobile-link">Planos</a>
+            <a href="#contato" class="text-red-500 font-bold mobile-link">Contato</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1920&auto=format&fit=crop" alt="Gym Atmosphere" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/70 to-neutral-950/40"></div>
+        </div>
+
+        <div class="container mx-auto px-6 z-10 text-center md:text-left pt-20">
+            <div class="max-w-3xl">
+                <h2 class="text-red-500 font-bold tracking-widest uppercase mb-4 animate-fade-in-up">Ironpeak Elite</h2>
+                <h1 class="text-5xl md:text-7xl font-black text-white leading-tight mb-6 uppercase italic shadow-black drop-shadow-lg">
+                    Onde o Treino Para de Ser Hobby e Vira <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-600">Propósito</span>.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl font-light">
+                    Estrutura profissional, coaches especializados e ambiente feito para quem leva o físico a sério.
+                </p>
+                <a href="#planos" class="inline-block bg-red-600 hover:bg-red-700 text-white font-bold text-lg px-8 py-4 rounded-sm transition-all transform hover:scale-105 shadow-lg shadow-red-900/50 skew-x-[-10deg]">
+                    <span class="skew-x-[10deg] inline-block">Começar Agora</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 bg-neutral-950">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop" alt="Coach Serious" class="w-full rounded-sm shadow-2xl filter grayscale contrast-125 hover:filter-none transition-all duration-500">
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-red-600/20 rounded-full blur-2xl"></div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h3 class="text-red-500 font-bold uppercase tracking-wider mb-2">Sobre a Ironpeak Elite</h3>
+                    <h2 class="text-4xl font-black text-white uppercase italic mb-6">A academia que entende o seu nível de dedicação.</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Criada para atletas, competidores e pessoas que enxergam o treino como uma missão, não um passatempo. Aqui nada é genérico, nada é improvisado e nenhum treino é “de boa”.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-gray-200"><i data-lucide="check-circle-2" class="text-red-500 mr-3 w-5 h-5"></i> <span class="font-semibold">Equipamentos profissionais importados</span></li>
+                        <li class="flex items-center text-gray-200"><i data-lucide="check-circle-2" class="text-red-500 mr-3 w-5 h-5"></i> <span class="font-semibold">Treinos personalizados de alto rendimento</span></li>
+                        <li class="flex items-center text-gray-200"><i data-lucide="check-circle-2" class="text-red-500 mr-3 w-5 h-5"></i> <span class="font-semibold">Preparação para competições</span></li>
+                        <li class="flex items-center text-gray-200"><i data-lucide="check-circle-2" class="text-red-500 mr-3 w-5 h-5"></i> <span class="font-semibold">Nutrição esportiva com acompanhamento</span></li>
+                        <li class="flex items-center text-gray-200"><i data-lucide="check-circle-2" class="text-red-500 mr-3 w-5 h-5"></i> <span class="font-semibold">Área exclusiva para poses e performance</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modalities Section -->
+    <section id="modalidades" class="py-20 bg-neutral-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-white uppercase italic mb-4">Modalidades e <span class="text-red-500">Programas</span></h2>
+                <div class="h-1 w-24 bg-red-600 mx-auto skew-x-[-20deg]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-neutral-950 border border-neutral-800 p-8 hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-900/10">
+                    <div class="text-red-500 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="dumbbell" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Treino Avançado</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Planejamento progressivo, periodização inteligente e foco em força + volume.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="group bg-neutral-950 border border-neutral-800 p-8 hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-900/10">
+                    <div class="text-red-500 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="trophy" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Preparação Campeonatos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Fisiculturismo masculino e feminino, com coreografias, poses, palco e estratégia.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="group bg-neutral-950 border border-neutral-800 p-8 hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-900/10">
+                    <div class="text-red-500 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Força Explosiva</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Programas de força máxima voltados para powerlifting e melhoria estrutural.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="group bg-neutral-950 border border-neutral-800 p-8 hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-900/10">
+                    <div class="text-red-500 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="activity" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Avaliação Física</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Composição corporal, medidas de performance e plano personalizado.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="group bg-neutral-950 border border-neutral-800 p-8 hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-900/10">
+                    <div class="text-red-500 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="utensils" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Nutrição Esportiva</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Protocolos montados para cutting, bulking e pré-contest.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="group bg-neutral-950 border border-neutral-800 p-8 hover:border-red-600/50 transition-all duration-300 hover:shadow-xl hover:shadow-red-900/10">
+                    <div class="text-red-500 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="video" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Consultoria Online</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Treinos remotos para atletas que querem padrão profissional em qualquer lugar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Gallery -->
+    <section id="estrutura" class="py-20 bg-neutral-950 overflow-hidden">
+        <div class="container mx-auto px-6 mb-12">
+            <h2 class="text-4xl font-black text-white uppercase italic">Nossa <span class="text-red-500">Estrutura</span></h2>
+            <p class="text-gray-400 mt-2">Swipe lateral para ver mais.</p>
+        </div>
+
+        <!-- Scrollable Container -->
+        <div class="flex md:grid md:grid-cols-4 gap-4 overflow-x-auto snap-x px-6 pb-6 md:pb-0 md:px-6 container mx-auto no-scrollbar">
+            <!-- Image 1 -->
+            <div class="flex-none w-80 md:w-auto h-96 relative group snap-center cursor-pointer overflow-hidden rounded-sm">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" alt="Hammer Strength" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-6">
+                    <h3 class="text-xl font-bold text-white uppercase italic border-l-4 border-red-500 pl-3">Hammer Strength</h3>
+                </div>
+            </div>
+            <!-- Image 2 -->
+            <div class="flex-none w-80 md:w-auto h-96 relative group snap-center cursor-pointer overflow-hidden rounded-sm">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=1470&auto=format&fit=crop" alt="Posing Area" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-6">
+                    <h3 class="text-xl font-bold text-white uppercase italic border-l-4 border-red-500 pl-3">Área de Poses</h3>
+                </div>
+            </div>
+            <!-- Image 3 -->
+            <div class="flex-none w-80 md:w-auto h-96 relative group snap-center cursor-pointer overflow-hidden rounded-sm">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop" alt="Olympic Lifting" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-6">
+                    <h3 class="text-xl font-bold text-white uppercase italic border-l-4 border-red-500 pl-3">Levantamento Olímpico</h3>
+                </div>
+            </div>
+            <!-- Image 4 -->
+            <div class="flex-none w-80 md:w-auto h-96 relative group snap-center cursor-pointer overflow-hidden rounded-sm">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=1469&auto=format&fit=crop" alt="Functional" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-6">
+                    <h3 class="text-xl font-bold text-white uppercase italic border-l-4 border-red-500 pl-3">Funcional Pesado</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+             <div class="bg-neutral-900 p-4 rounded border border-neutral-800 text-gray-300 text-sm font-bold uppercase">Vestiários Premium</div>
+             <div class="bg-neutral-900 p-4 rounded border border-neutral-800 text-gray-300 text-sm font-bold uppercase">Suplementação Local</div>
+             <div class="bg-neutral-900 p-4 rounded border border-neutral-800 text-gray-300 text-sm font-bold uppercase">Estacionamento</div>
+             <div class="bg-neutral-900 p-4 rounded border border-neutral-800 text-gray-300 text-sm font-bold uppercase">Wi-Fi Atletas</div>
+        </div>
+    </section>
+
+    <!-- Coaches Section -->
+    <section class="py-20 bg-neutral-900 relative">
+        <div class="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-neutral-950 to-transparent"></div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-white uppercase italic">Treinadores <span class="text-red-500">Elite</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Coach 1 -->
+                <div class="bg-neutral-950 p-1">
+                    <div class="relative h-80 overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1287&auto=format&fit=crop" alt="Coach Rafael" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                    </div>
+                    <div class="p-6 pt-0">
+                        <h3 class="text-2xl font-black text-white uppercase">Coach Rafael Moura</h3>
+                        <p class="text-red-500 font-bold text-sm uppercase mb-4 tracking-widest">Head Coach IFBB</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            15 anos de experiência formando atletas de elite, especializado em hipertrofia extrema e preparação de palco.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Coach 2 -->
+                <div class="bg-neutral-950 p-1">
+                    <div class="relative h-80 overflow-hidden mb-6">
+                        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1469&auto=format&fit=crop" alt="Coach Brenda" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 object-top">
+                    </div>
+                    <div class="p-6 pt-0">
+                        <h3 class="text-2xl font-black text-white uppercase">Coach Brenda Luz</h3>
+                        <p class="text-red-500 font-bold text-sm uppercase mb-4 tracking-widest">Atleta Wellness IFBB</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Focada em condicionamento feminino, proporção estética e desempenho.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-neutral-950 border-t border-neutral-900">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto bg-neutral-900 p-8 md:p-12 rounded-lg relative border border-neutral-800">
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-red-600 p-3 rounded-full">
+                    <i data-lucide="star" class="text-white fill-white w-6 h-6"></i>
+                </div>
+             
+                <div class="min-h-[180px] flex flex-col justify-center items-center fade-element" id="testimonial-container">
+                    <div class="flex gap-1 mb-6" id="testimonial-stars">
+                        <!-- Estrelas inseridas via JS -->
+                    </div>
+                    <p class="text-xl md:text-2xl font-medium text-gray-200 italic mb-6" id="testimonial-text">""</p>
+                    <p class="text-red-500 font-bold uppercase tracking-widest" id="testimonial-name">— </p>
+                </div>
+
+                <div class="flex justify-center gap-4 mt-8">
+                    <button onclick="changeTestimonial(-1)" class="p-2 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white transition-colors">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button onclick="changeTestimonial(1)" class="p-2 rounded-full bg-neutral-800 hover:bg-neutral-700 text-white transition-colors">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="planos" class="py-20 bg-neutral-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-white uppercase italic">Planos <span class="text-red-500">Disponíveis</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
+                
+                <!-- Plan 1 -->
+                <div class="relative p-8 rounded-sm bg-neutral-950 border border-neutral-800">
+                    <h3 class="text-2xl font-bold text-white uppercase italic mb-2">Elite Mensal</h3>
+                    <div class="text-3xl font-black text-red-500 mb-6">R$ 180<span class="text-sm text-gray-400 font-normal">/mês</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Acesso total</li>
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Aulas especiais</li>
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Sem fidelidade</li>
+                    </ul>
+                    <button class="w-full py-3 px-6 font-bold uppercase text-sm tracking-wider transition-colors bg-neutral-800 hover:bg-neutral-700 text-white">Escolher Plano</button>
+                </div>
+
+                <!-- Plan 2 (Highlighted) -->
+                <div class="relative p-8 rounded-sm bg-neutral-800 border-2 border-red-600 scale-105 shadow-2xl z-10">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-600 text-white px-4 py-1 text-xs font-bold uppercase tracking-widest rounded-sm">Mais Popular</div>
+                    <h3 class="text-2xl font-bold text-white uppercase italic mb-2">Atleta Pro</h3>
+                    <div class="text-3xl font-black text-red-500 mb-6">R$ 250<span class="text-sm text-gray-400 font-normal">/mês</span></div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Treino personalizado</li>
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Consultoria nutricional</li>
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Acompanhamento semanal</li>
+                    </ul>
+                    <button class="w-full py-3 px-6 font-bold uppercase text-sm tracking-wider transition-colors bg-red-600 hover:bg-red-700 text-white">Escolher Plano</button>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="relative p-8 rounded-sm bg-neutral-950 border border-neutral-800">
+                    <h3 class="text-2xl font-bold text-white uppercase italic mb-2">Championship</h3>
+                    <div class="text-3xl font-black text-red-500 mb-6">Sob Consulta</div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Pacote completo competição</li>
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Estratégia de palco</li>
+                        <li class="flex items-center text-gray-300 text-sm"><div class="w-1.5 h-1.5 bg-red-500 mr-3 rounded-full"></div>Protocolo finalização</li>
+                    </ul>
+                    <button class="w-full py-3 px-6 font-bold uppercase text-sm tracking-wider transition-colors bg-neutral-800 hover:bg-neutral-700 text-white">Escolher Plano</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="relative h-96 w-full">
+        <!-- Map Placeholder -->
+        <div class="w-full h-full bg-neutral-800 relative flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-neutral-800 flex items-center justify-center">
+                 <!-- In a real scenario, use an iframe for Google Maps or Mapbox here -->
+                 <p class="text-neutral-700 font-bold text-6xl opacity-20 uppercase">Mapa</p>
+            </div>
+            <!-- Fallback overlay -->
+            <div class="absolute inset-0 bg-neutral-900/80"></div>
+            
+            <div class="z-10 text-center p-6 border-2 border-red-600 bg-neutral-950/90 max-w-md mx-4">
+                <div class="flex justify-center mb-4"><i data-lucide="map-pin" class="text-red-600 w-10 h-10"></i></div>
+                <h3 class="text-xl font-bold text-white mb-2">LOCALIZAÇÃO</h3>
+                <p class="text-gray-300 mb-2">Av. Cristiano Machado, 6240</p>
+                <p class="text-gray-400 text-sm">Cidade Nova, Belo Horizonte</p>
+                <div class="mt-4 pt-4 border-t border-neutral-800 text-xs text-green-500 uppercase font-bold tracking-wider">
+                    ● Estacionamento ao lado
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-neutral-950 pt-16 pb-8 border-t border-neutral-900">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="text-2xl font-black italic tracking-tighter text-white mb-6">
+                        IRONPEAK <span class="text-red-600">ELITE</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-xs">
+                        Estrutura de elite para quem busca performance real. Sem atalhos, apenas trabalho duro e resultados.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold uppercase mb-6 border-b border-red-600 inline-block pb-1">Contato</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-gray-400 hover:text-red-500 transition-colors cursor-pointer">
+                            <i data-lucide="phone" class="mr-3 w-4 h-4"></i> (31) 3514-9020
+                        </li>
+                        <li class="flex items-center text-gray-400 hover:text-red-500 transition-colors cursor-pointer">
+                            <i data-lucide="mail" class="mr-3 w-4 h-4"></i> contato@ironpeakelite.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold uppercase mb-6 border-b border-red-600 inline-block pb-1">Social</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-neutral-900 p-3 rounded-sm text-gray-400 hover:bg-red-600 hover:text-white transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="bg-neutral-900 p-3 rounded-sm text-gray-400 hover:bg-blue-600 hover:text-white transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2024 Ironpeak Elite. Todos os direitos reservados.</p>
+                <p class="mt-2 md:mt-0">Developed for High Performance.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/553135149020" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-green-500/30 transition-all transform hover:scale-110 group flex items-center gap-2" target="_blank" rel="noopener noreferrer">
+        <span class="hidden group-hover:inline-block font-bold pr-1">Agendar Visita</span>
+        <i data-lucide="phone" class="fill-current w-6 h-6"></i>
+    </a>
+
+    <!-- Scripts Logic -->
+    <script>
+        // --- Initializes Icons ---
+        lucide.createIcons();
+
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-neutral-900/95', 'shadow-lg', 'backdrop-blur-sm', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-5');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-5');
+                navbar.classList.remove('bg-neutral-900/95', 'shadow-lg', 'backdrop-blur-sm', 'py-3');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                // Replace menu icon with X
+                menuBtn.innerHTML = '<i data-lucide="x" class="w-7 h-7"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                // Replace X with menu icon
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-7 h-7"></i>';
+            }
+            lucide.createIcons(); // Refresh icons
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // --- Testimonials Logic ---
+        const testimonials = [
+            {
+                name: "Henrique T.",
+                text: "Entrei normal, hoje estou competindo. Aqui é outro nível.",
+                stars: 5
+            },
+            {
+                name: "Letícia M.",
+                text: "O espaço de poses sozinho já vale a matrícula.",
+                stars: 5
+            },
+            {
+                name: "Douglas K.",
+                text: "O coach entende exatamente o que um atleta precisa.",
+                stars: 5
+            }
+        ];
+
+        let currentTestimonial = 0;
+        const tText = document.getElementById('testimonial-text');
+        const tName = document.getElementById('testimonial-name');
+        const tStars = document.getElementById('testimonial-stars');
+
+        function renderTestimonial() {
+            const data = testimonials[currentTestimonial];
+            
+            // Text Update
+            tText.innerText = `"${data.text}"`;
+            tName.innerText = `— ${data.name}`;
+            
+            // Stars Update
+            tStars.innerHTML = '';
+            for(let i=0; i<data.stars; i++) {
+                tStars.innerHTML += `<i data-lucide="star" class="text-yellow-500 fill-yellow-500 w-5 h-5"></i>`;
+            }
+            lucide.createIcons();
+        }
+
+        function changeTestimonial(direction) {
+            currentTestimonial = (currentTestimonial + direction + testimonials.length) % testimonials.length;
+            renderTestimonial();
+        }
+
+        // Initial render
+        renderTestimonial();
+
+    </script>
+</body>
+</html>
